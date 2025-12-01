@@ -1,0 +1,190 @@
+/* ================================================
+   DYNAMIC GRADIENT ANIMATIONS
+   ================================================ */
+
+/* Multi-step gradient animation for light theme */
+@keyframes gradientShift-light {
+  0% {
+    background: linear-gradient(135deg, #e8f2ff 0%, #f0e8ff 25%, #f5e8ff 50%, #ffe8f0 75%, #e8f2ff 100%);
+    background-size: 400% 400%;
+  }
+  25% {
+    background: linear-gradient(135deg, #f0e8ff 0%, #f5e8ff 25%, #ffe8f0 50%, #e8f2ff 75%, #f0e8ff 100%);
+    background-size: 400% 400%;
+  }
+  50% {
+    background: linear-gradient(135deg, #f5e8ff 0%, #ffe8f0 25%, #e8f2ff 50%, #f0e8ff 75%, #f5e8ff 100%);
+    background-size: 400% 400%;
+  }
+  75% {
+    background: linear-gradient(135deg, #ffe8f0 0%, #e8f2ff 25%, #f0e8ff 50%, #f5e8ff 75%, #ffe8f0 100%);
+    background-size: 400% 400%;
+  }
+  100% {
+    background: linear-gradient(135deg, #e8f2ff 0%, #f0e8ff 25%, #f5e8ff 50%, #ffe8f0 75%, #e8f2ff 100%);
+    background-size: 400% 400%;
+  }
+}
+
+/* Multi-step gradient animation for dark theme */
+@keyframes gradientShift-dark {
+  0% {
+    background: linear-gradient(135deg, #0a0f2e 0%, #1a0f4a 25%, #1f1450 50%, #2b1744 75%, #0a0f2e 100%);
+    background-size: 400% 400%;
+  }
+  25% {
+    background: linear-gradient(135deg, #1a0f4a 0%, #1f1450 25%, #2b1744 50%, #0a0f2e 75%, #1a0f4a 100%);
+    background-size: 400% 400%;
+  }
+  50% {
+    background: linear-gradient(135deg, #1f1450 0%, #2b1744 25%, #0a0f2e 50%, #1a0f4a 75%, #1f1450 100%);
+    background-size: 400% 400%;
+  }
+  75% {
+    background: linear-gradient(135deg, #2b1744 0%, #0a0f2e 25%, #1a0f4a 50%, #1f1450 75%, #2b1744 100%);
+    background-size: 400% 400%;
+  }
+  100% {
+    background: linear-gradient(135deg, #0a0f2e 0%, #1a0f4a 25%, #1f1450 50%, #2b1744 75%, #0a0f2e 100%);
+    background-size: 400% 400%;
+  }
+}
+
+/* ================================================
+   BLOB & ACCENT SHAPE ANIMATIONS
+   ================================================ */
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.15;
+  }
+  50% {
+    transform: translate(30px, -50px) scale(1.05);
+    opacity: 0.25;
+  }
+}
+
+@keyframes float-medium {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.12;
+  }
+  50% {
+    transform: translate(-40px, 60px) scale(0.95);
+    opacity: 0.2;
+  }
+}
+
+@keyframes float-fast {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translate(50px, 30px) scale(1.08);
+    opacity: 0.18;
+  }
+}
+
+/* ================================================
+   SCROLL REVEAL ANIMATIONS
+   ================================================ */
+
+@keyframes fadeUpReveal {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ================================================
+   GLOW & AMBIENT EFFECTS
+   ================================================ */
+
+@keyframes proximityGlow-light {
+  0% {
+    box-shadow: 0 0 0 0 rgba(191, 215, 237, 0);
+  }
+  50% {
+    box-shadow: 0 0 20px 10px rgba(191, 215, 237, 0.1);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(191, 215, 237, 0);
+  }
+}
+
+@keyframes proximityGlow-dark {
+  0% {
+    box-shadow: 0 0 0 0 rgba(21, 243, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 25px 15px rgba(21, 243, 255, 0.15);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(21, 243, 255, 0);
+  }
+}
+
+/* ================================================
+   UTILITY ANIMATION CLASSES
+   ================================================ */
+
+.animate-gradient-shift-light {
+  animation: gradientShift-light 30s ease infinite;
+}
+
+.animate-gradient-shift-dark {
+  animation: gradientShift-dark 30s ease infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 15s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: float-medium 18s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float-fast 12s ease-in-out infinite;
+}
+
+.animate-fade-up-reveal {
+  animation: fadeUpReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-fade-in-scale {
+  animation: fadeInScale 0.5s ease-out forwards;
+}
+
+.animate-proximity-glow-light {
+  animation: proximityGlow-light 3s ease-in-out infinite;
+}
+
+.animate-proximity-glow-dark {
+  animation: proximityGlow-dark 3s ease-in-out infinite;
+}
+
+/* Stagger delays for sequential animations */
+.reveal-stagger-1 { animation-delay: 0ms; }
+.reveal-stagger-2 { animation-delay: 100ms; }
+.reveal-stagger-3 { animation-delay: 200ms; }
+.reveal-stagger-4 { animation-delay: 300ms; }
+.reveal-stagger-5 { animation-delay: 400ms; }
+.reveal-stagger-6 { animation-delay: 500ms; }

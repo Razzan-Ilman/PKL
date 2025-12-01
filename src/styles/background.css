@@ -1,0 +1,330 @@
+/* Background Layered Gradient System */
+/* 4-Layer Structure: Gradient Base → Accent Glow → Pattern Soft → Noise Overlay */
+
+:root {
+  /* Light Theme - Pastel Vibrant Aurora */
+  --bg-gradient-light-1: #e8f2ff;
+  --bg-gradient-light-2: #f0e8ff;
+  --bg-gradient-light-3: #f5e8ff;
+  --bg-gradient-light-4: #ffe8f0;
+  
+  /* Dark Theme - Deep Space Soft Vibrant */
+  --bg-gradient-dark-1: #0a0f2e;
+  --bg-gradient-dark-2: #1a0f4a;
+  --bg-gradient-dark-3: #1f1450;
+  --bg-gradient-dark-4: #2b1744;
+  
+  /* Text colors for accessibility */
+  --text-light: #1a1a2e;
+  --text-dark: #f2f4ff;
+}
+
+/* Root container untuk background fixed */
+.bg-root {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  width: 100%;
+  height: 100%;
+}
+
+/* Base layer styling */
+.bg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ==========================================
+   LAYER 1: GRADIENT DASAR
+   Light: Pastel Vibrant Aurora
+   Dark: Deep Space Soft Vibrant
+   ========================================== */
+
+.layer-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--bg-gradient-light-1) 0%,
+    var(--bg-gradient-light-2) 40%,
+    var(--bg-gradient-light-3) 60%,
+    var(--bg-gradient-light-4) 100%
+  );
+  opacity: 0.95;
+  filter: saturate(105%);
+  mix-blend-mode: normal;
+}
+
+.theme-dark .layer-gradient {
+  background: linear-gradient(
+    180deg,
+    var(--bg-gradient-dark-1) 0%,
+    var(--bg-gradient-dark-2) 40%,
+    var(--bg-gradient-dark-3) 70%,
+    var(--bg-gradient-dark-4) 100%
+  );
+  opacity: 0.98;
+}
+
+/* ==========================================
+   LAYER 2: ACCENT GLOW
+   Radial gradients untuk depth dan dimensi
+   ========================================== */
+
+.layer-glow {
+  /* Light theme: Lavender, Peach, Sky glows */
+  background: 
+    radial-gradient(ellipse 600px 400px at 15% 15%, rgba(200, 180, 255, 0.25) 0%, rgba(200, 180, 255, 0) 60%),
+    radial-gradient(ellipse 500px 500px at 85% 85%, rgba(255, 200, 180, 0.2) 0%, rgba(255, 200, 180, 0) 65%),
+    radial-gradient(ellipse 450px 350px at 70% 30%, rgba(180, 220, 255, 0.18) 0%, rgba(180, 220, 255, 0) 55%),
+    radial-gradient(circle at 50% 50%, rgba(200, 200, 255, 0.08) 0%, rgba(200, 200, 255, 0) 70%);
+  
+  mix-blend-mode: overlay;
+  opacity: 0.65;
+  filter: blur(45px);
+}
+
+.theme-dark .layer-glow {
+  /* Dark theme: Sapphire, Violet, Deep blue glows */
+  background: 
+    radial-gradient(ellipse 600px 400px at 25% 25%, rgba(100, 130, 255, 0.28) 0%, rgba(100, 130, 255, 0) 60%),
+    radial-gradient(ellipse 550px 450px at 75% 70%, rgba(180, 120, 255, 0.22) 0%, rgba(180, 120, 255, 0) 65%),
+    radial-gradient(ellipse 500px 400px at 50% 50%, rgba(80, 100, 200, 0.18) 0%, rgba(80, 100, 200, 0) 70%),
+    radial-gradient(circle at 40% 40%, rgba(120, 130, 200, 0.1) 0%, rgba(120, 130, 200, 0) 60%);
+  
+  mix-blend-mode: overlay;
+  opacity: 0.62;
+  filter: blur(55px);
+}
+
+/* ==========================================
+   LAYER 3: PATTERN LEMBUT
+   Organic wave pattern untuk tekstur
+   ========================================== */
+
+.layer-pattern {
+  background-image: 
+    /* Small dots */
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.15) 1px, transparent 1px),
+    radial-gradient(circle at 45% 35%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 75% 15%, rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    radial-gradient(circle at 85% 50%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 25% 70%, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
+    radial-gradient(circle at 60% 85%, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
+    /* Wavy lines */
+    linear-gradient(45deg, rgba(255, 255, 255, 0.06) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.06) 75%, rgba(255, 255, 255, 0.06)),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.05)),
+    /* Hexagon-like pattern */
+    linear-gradient(30deg, rgba(255, 255, 255, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.04) 87.5%, rgba(255, 255, 255, 0.04)),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.04) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.04) 87.5%, rgba(255, 255, 255, 0.04));
+  
+  background-size: 
+    150px 150px,
+    200px 200px,
+    250px 250px,
+    300px 300px,
+    280px 280px,
+    320px 320px,
+    80px 80px,
+    80px 80px,
+    120px 120px,
+    120px 120px;
+  
+  background-position: 
+    0 0,
+    50px 50px,
+    100px 25px,
+    75px 150px,
+    30px 80px,
+    120px 120px,
+    0 0,
+    40px 40px,
+    20px 10px,
+    60px 30px;
+  
+  mix-blend-mode: soft-light;
+  opacity: 0.42;
+}
+
+.theme-dark .layer-pattern {
+  background-image: 
+    /* Small dots - darker */
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    radial-gradient(circle at 45% 35%, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 75% 15%, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    radial-gradient(circle at 85% 50%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 25% 70%, rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    radial-gradient(circle at 60% 85%, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    /* Wavy lines - darker */
+    linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.03) 75%, rgba(255, 255, 255, 0.03)),
+    linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.025) 75%, rgba(255, 255, 255, 0.025)),
+    /* Hexagon-like pattern - darker */
+    linear-gradient(30deg, rgba(255, 255, 255, 0.02) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.02) 87.5%, rgba(255, 255, 255, 0.02)),
+    linear-gradient(150deg, rgba(255, 255, 255, 0.02) 12%, transparent 12.5%, transparent 87%, rgba(255, 255, 255, 0.02) 87.5%, rgba(255, 255, 255, 0.02));
+  
+  background-size: 
+    150px 150px,
+    200px 200px,
+    250px 250px,
+    300px 300px,
+    280px 280px,
+    320px 320px,
+    80px 80px,
+    80px 80px,
+    120px 120px,
+    120px 120px;
+  
+  background-position: 
+    0 0,
+    50px 50px,
+    100px 25px,
+    75px 150px,
+    30px 80px,
+    120px 120px,
+    0 0,
+    40px 40px,
+    20px 10px,
+    60px 30px;
+  
+  opacity: 0.38;
+}
+
+/* ==========================================
+   LAYER 4: NOISE OVERLAY
+   Fine-grain texture untuk polishing
+   ========================================== */
+
+.layer-noise {
+  /* Menggunakan SVG noise pattern sebagai background */
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' seed='2' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  background-size: cover;
+  background-repeat: repeat;
+  
+  mix-blend-mode: overlay;
+  opacity: 0.05;
+  filter: contrast(105%);
+}
+
+.theme-dark .layer-noise {
+  opacity: 0.04;
+  filter: contrast(110%);
+}
+
+/* ==========================================
+   Responsive adjustments
+   ========================================== */
+
+@media (max-width: 768px) {
+  .layer-glow {
+    filter: blur(30px);
+  }
+  
+  .theme-dark .layer-glow {
+    filter: blur(35px);
+  }
+
+  .layer-pattern {
+    background-size: 150px 150px, 250px 250px, 200px 200px;
+  }
+
+  .theme-dark .layer-pattern {
+    background-size: 150px 150px, 250px 250px, 200px 200px;
+  }
+}
+
+@media (max-width: 480px) {
+  .layer-glow {
+    filter: blur(25px);
+  }
+
+  .theme-dark .layer-glow {
+    filter: blur(30px);
+  }
+
+  .layer-pattern {
+    background-size: 120px 120px, 200px 200px, 150px 150px;
+  }
+
+  .theme-dark .layer-pattern {
+    background-size: 120px 120px, 200px 200px, 150px 150px;
+  }
+}
+
+/* ==========================================
+   Smooth theme transition
+   ========================================== */
+
+.bg-root {
+  transition: background-color 0.5s ease-out;
+}
+
+.bg-layer {
+  transition: opacity 0.5s ease-out;
+}
+
+/* ==========================================
+   Animation untuk subtle movement
+   ========================================== */
+
+@keyframes slow-drift {
+  0%, 100% { 
+    transform: translate(0, 0) scale(1);
+    opacity: 0.62;
+  }
+  25% { 
+    transform: translate(20px, -15px) scale(1.02);
+    opacity: 0.68;
+  }
+  50% { 
+    transform: translate(-10px, 10px) scale(0.98);
+    opacity: 0.58;
+  }
+  75% { 
+    transform: translate(-15px, -20px) scale(1.01);
+    opacity: 0.65;
+  }
+}
+
+@keyframes subtle-pulse {
+  0%, 100% { 
+    opacity: 0.4;
+  }
+  50% { 
+    opacity: 0.5;
+  }
+}
+
+.layer-glow {
+  animation: slow-drift 25s ease-in-out infinite;
+}
+
+.layer-pattern {
+  animation: subtle-pulse 8s ease-in-out infinite;
+}
+
+/* ==========================================
+   Accessibility - Reduced motion support
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .layer-glow {
+    animation: none;
+  }
+}
+
+/* ==========================================
+   Print styles
+   ========================================== */
+
+@media print {
+  .bg-root {
+    display: none;
+  }
+}

@@ -1,0 +1,382 @@
+{
+  "smart-watering": {
+    "id": "smart-watering",
+    "name": "Smart Watering System",
+    "theme": {
+      "primary": "#06B6D4",
+      "secondary": "#14B8A6",
+      "accent": "#0EA5E9"
+    },
+    "components": [
+      {
+        "id": 1,
+        "name": "Soil Moisture Sensor",
+        "description": "Soil Moisture Sensor bekerja dengan mengukur perubahan resistansi atau kapasitansi pada tanah untuk mengetahui kelembaban, menghasilkan nilai analog 0–1023 yang menunjukkan kondisi kering hingga basah, sehingga NodeMCU dapat menentukan kapan tanaman membutuhkan air.",
+        "icon": "droplets",
+        "category": "sensor",
+        "specs": {
+          "type": "Resistive/Capacitive",
+          "output": "Analog 0-1023",
+          "voltage": "3.3V - 5V",
+          "response": "Fast"
+        }
+      },
+      {
+        "id": 2,
+        "name": "Submersible Water Pump",
+        "description": "Pompa air submersible berfungsi memindahkan air dari wadah ke tanaman dengan tenaga listrik rendah dan diaktifkan melalui relay atau transistor, bekerja otomatis saat tanah terdeteksi kering untuk menjaga kelembaban tanaman tetap optimal.",
+        "icon": "waves",
+        "category": "actuator",
+        "specs": {
+          "type": "Submersible DC Pump",
+          "voltage": "5V - 12V",
+          "flowRate": "1-2 L/min",
+          "power": "3-5W"
+        }
+      },
+      {
+        "id": 3,
+        "name": "NodeMCU (ESP8266)",
+        "description": "NodeMCU adalah mikrokontroler berbasis WiFi yang mengolah data dari sensor, memutuskan kapan mengaktifkan pompa, dan dapat mengirim status penyiraman ke internet atau dashboard, menjadikannya pusat kendali sistem Smart Watering.",
+        "icon": "cpu",
+        "category": "controller",
+        "specs": {
+          "processor": "ESP8266",
+          "frequency": "80/160 MHz",
+          "wifi": "802.11 b/g/n",
+          "gpio": "17 pins"
+        }
+      },
+      {
+        "id": 4,
+        "name": "LED Indikator",
+        "description": "LED indikator memberikan feedback visual sederhana seperti menyala saat sistem aktif, berkedip saat penyiraman berlangsung, sehingga pengguna dapat mengetahui status perangkat tanpa membuka aplikasi.",
+        "icon": "lightbulb",
+        "category": "indicator",
+        "specs": {
+          "type": "Standard LED",
+          "color": "Red/Green/Blue",
+          "voltage": "2-3.3V",
+          "current": "20mA"
+        }
+      },
+      {
+        "id": 5,
+        "name": "Power Supply",
+        "description": "Power supply menyediakan tegangan yang stabil untuk NodeMCU dan pompa, biasanya memerlukan adaptor 5–12V, memastikan seluruh sistem bekerja tanpa drop daya yang dapat menyebabkan error.",
+        "icon": "battery-charging",
+        "category": "power",
+        "specs": {
+          "input": "AC 100-240V",
+          "output": "DC 5V/12V",
+          "current": "1-2A",
+          "protection": "Over-current, Short-circuit"
+        }
+      }
+    ]
+  },
+  "smartcard-saga": {
+    "id": "smartcard-saga",
+    "name": "Smartcard Saga (RFID Attendance)",
+    "theme": {
+      "primary": "#D946EF",
+      "secondary": "#EC4899",
+      "accent": "#A855F7"
+    },
+    "components": [
+      {
+        "id": 1,
+        "name": "RFID RC522 Reader",
+        "description": "RFID RC522 adalah modul pembaca kartu RFID 13.56 MHz yang menggunakan induksi elektromagnetik untuk mendeteksi dan membaca UID kartu dalam jarak 2–4 cm, kemudian mengirimkannya ke NodeMCU untuk diproses.",
+        "icon": "scan",
+        "category": "sensor",
+        "specs": {
+          "frequency": "13.56 MHz",
+          "protocol": "ISO/IEC 14443A",
+          "range": "2-4 cm",
+          "interface": "SPI"
+        }
+      },
+      {
+        "id": 2,
+        "name": "RFID Card/Tag",
+        "description": "Kartu atau tag RFID menyimpan UID unik yang tidak dapat digandakan, berfungsi sebagai identitas pengguna yang dibaca oleh modul RC522 untuk kebutuhan absensi atau akses.",
+        "icon": "credit-card",
+        "category": "media",
+        "specs": {
+          "type": "Mifare Classic/NTAG",
+          "frequency": "13.56 MHz",
+          "memory": "1KB - 4KB",
+          "uid": "4/7 bytes unique"
+        }
+      },
+      {
+        "id": 3,
+        "name": "NodeMCU (ESP8266)",
+        "description": "NodeMCU memproses UID kartu yang diterima dari RC522 dan mengirimkannya ke server, aplikasi, atau database melalui WiFi, sehingga sistem absensi dapat bekerja secara real-time.",
+        "icon": "cpu",
+        "category": "controller",
+        "specs": {
+          "processor": "ESP8266",
+          "frequency": "80/160 MHz",
+          "wifi": "802.11 b/g/n",
+          "flash": "4MB"
+        }
+      },
+      {
+        "id": 4,
+        "name": "Buzzer",
+        "description": "Buzzer menghasilkan bunyi pendek sebagai umpan balik setiap kali kartu berhasil atau gagal dibaca, sehingga pengguna langsung mengetahui status pemindaian.",
+        "icon": "volume-2",
+        "category": "indicator",
+        "specs": {
+          "type": "Active/Passive",
+          "voltage": "3.3V - 5V",
+          "frequency": "2-4 kHz",
+          "sound": "80-90 dB"
+        }
+      },
+      {
+        "id": 5,
+        "name": "LED Indikator",
+        "description": "LED bertindak sebagai indikator visual pendukung, biasanya LED hijau menyala ketika kartu valid sedangkan LED merah menunjukkan kartu tidak dikenali.",
+        "icon": "lightbulb",
+        "category": "indicator",
+        "specs": {
+          "type": "Dual LED (Red/Green)",
+          "voltage": "2-3.3V",
+          "current": "20mA each",
+          "diffused": "Yes"
+        }
+      }
+    ]
+  },
+  "home-automation": {
+    "id": "home-automation",
+    "name": "Home Automation System",
+    "theme": {
+      "primary": "#FB923C",
+      "secondary": "#F59E0B",
+      "accent": "#F97316"
+    },
+    "components": [
+      {
+        "id": 1,
+        "name": "Relay Module",
+        "description": "Relay digunakan sebagai saklar elektronik yang memungkinkan NodeMCU mengontrol perangkat listrik seperti lampu dengan aman, bekerja dengan memberi sinyal HIGH/LOW untuk membuka atau menutup sambungan AC.",
+        "icon": "toggle-right",
+        "category": "actuator",
+        "specs": {
+          "type": "SPDT Relay",
+          "coilVoltage": "5V DC",
+          "contactRating": "10A 250V AC",
+          "trigger": "Active Low/High"
+        }
+      },
+      {
+        "id": 2,
+        "name": "NodeMCU (ESP8266)",
+        "description": "NodeMCU menjadi pusat kendali yang memproses perintah dari aplikasi atau web untuk menyalakan atau mematikan lampu melalui relay, sekaligus mengirim status perangkat kembali ke server.",
+        "icon": "cpu",
+        "category": "controller",
+        "specs": {
+          "processor": "ESP8266",
+          "frequency": "80/160 MHz",
+          "wifi": "802.11 b/g/n",
+          "gpio": "17 pins"
+        }
+      },
+      {
+        "id": 3,
+        "name": "Lampu/Beban AC",
+        "description": "Lampu atau beban lain berfungsi sebagai perangkat yang dikendalikan oleh relay, menjadi simulasi nyata dari sistem otomatisasi rumah seperti smart light atau smart switch.",
+        "icon": "lamp",
+        "category": "load",
+        "specs": {
+          "type": "AC Bulb/Appliance",
+          "voltage": "220V AC",
+          "maxPower": "1000W",
+          "socket": "E27/E14"
+        }
+      },
+      {
+        "id": 4,
+        "name": "Manual Switch",
+        "description": "Manual switch memberikan jalur kontrol alternatif jika internet atau NodeMCU mengalami masalah, memastikan lampu tetap bisa dioperasikan secara manual.",
+        "icon": "switch-camera",
+        "category": "control",
+        "specs": {
+          "type": "SPST Toggle",
+          "rating": "10A 250V",
+          "mounting": "Wall/Panel",
+          "durability": "10,000 cycles"
+        }
+      },
+      {
+        "id": 5,
+        "name": "Power Supply",
+        "description": "Power supply menyediakan tegangan stabil baik untuk NodeMCU maupun relay sehingga seluruh sistem dapat bekerja tanpa gangguan.",
+        "icon": "battery-charging",
+        "category": "power",
+        "specs": {
+          "input": "AC 100-240V",
+          "output": "DC 5V",
+          "current": "2A",
+          "efficiency": ">85%"
+        }
+      }
+    ]
+  },
+  "environment-sensor": {
+    "id": "environment-sensor",
+    "name": "Environmental Monitoring System",
+    "theme": {
+      "primary": "#10B981",
+      "secondary": "#14B8A6",
+      "accent": "#059669"
+    },
+    "components": [
+      {
+        "id": 1,
+        "name": "DHT11/DHT22 Sensor",
+        "description": "Sensor DHT membaca suhu dan kelembaban menggunakan elemen termistor dan kapasitor internal, menghasilkan data digital real-time dengan rentang umum 0–50°C dan kelembaban 20–90%, digunakan untuk memantau kondisi lingkungan.",
+        "icon": "thermometer",
+        "category": "sensor",
+        "specs": {
+          "tempRange": "0-50°C (DHT11), -40 to 80°C (DHT22)",
+          "humidityRange": "20-90% (DHT11), 0-100% (DHT22)",
+          "accuracy": "±2°C, ±5% RH",
+          "interface": "Single-wire digital"
+        }
+      },
+      {
+        "id": 2,
+        "name": "MQ Gas Sensor",
+        "description": "MQ gas sensor mendeteksi gas seperti CO, LPG, asap, atau polusi udara melalui perubahan resistansi pada elemen sensornya, kemudian menghasilkan nilai analog yang menunjukkan seberapa kuat konsentrasi gas di udara.",
+        "icon": "wind",
+        "category": "sensor",
+        "specs": {
+          "type": "MQ-2/MQ-135",
+          "detects": "CO, LPG, Smoke, Alcohol",
+          "output": "Analog + Digital",
+          "heatingVoltage": "5V"
+        }
+      },
+      {
+        "id": 3,
+        "name": "LDR (Light Sensor)",
+        "description": "LDR mengukur intensitas cahaya berdasarkan perubahan resistansi—semakin terang cahaya, resistansi makin rendah—dan nilai ini digunakan untuk mengetahui kondisi pencahayaan ruangan.",
+        "icon": "sun",
+        "category": "sensor",
+        "specs": {
+          "type": "Photoresistor",
+          "darkResistance": "1MΩ",
+          "lightResistance": "10-20kΩ",
+          "peak": "540nm (green light)"
+        }
+      },
+      {
+        "id": 4,
+        "name": "NodeMCU (ESP8266)",
+        "description": "NodeMCU membaca data dari DHT, MQ, dan LDR, mengolahnya menjadi informasi lengkap mengenai suhu, kelembapan, kualitas udara, dan cahaya sebelum dikirim ke server atau dashboard.",
+        "icon": "cpu",
+        "category": "controller",
+        "specs": {
+          "processor": "ESP8266",
+          "analogPins": "1 (10-bit ADC)",
+          "wifi": "802.11 b/g/n",
+          "flash": "4MB"
+        }
+      },
+      {
+        "id": 5,
+        "name": "OLED Display",
+        "description": "OLED menampilkan data lingkungan secara langsung dan jelas dengan konsumsi daya rendah, sehingga pengguna dapat memantau kondisi tanpa membuka aplikasi.",
+        "icon": "monitor",
+        "category": "display",
+        "specs": {
+          "size": "0.96\" / 1.3\"",
+          "resolution": "128x64 pixels",
+          "interface": "I2C/SPI",
+          "color": "Monochrome/RGB"
+        }
+      }
+    ]
+  },
+  "center-of-gravity": {
+    "id": "center-of-gravity",
+    "name": "Center of Gravity Trainer",
+    "theme": {
+      "primary": "#818CF8",
+      "secondary": "#A78BFA",
+      "accent": "#8B5CF6"
+    },
+    "components": [
+      {
+        "id": 1,
+        "name": "MPU6050 (Gyro + Accelerometer)",
+        "description": "MPU6050 mengukur sudut kemiringan, percepatan, dan rotasi pada tiga sumbu (X, Y, Z) menggunakan kombinasi sensor gyroscope dan accelerometer, menghasilkan data digital I2C yang menggambarkan perubahan posisi atau gerakan.",
+        "icon": "move",
+        "category": "sensor",
+        "specs": {
+          "gyroRange": "±250, ±500, ±1000, ±2000 °/s",
+          "accelRange": "±2g, ±4g, ±8g, ±16g",
+          "interface": "I2C",
+          "frequency": "400 kHz"
+        }
+      },
+      {
+        "id": 2,
+        "name": "NodeMCU (ESP8266)",
+        "description": "NodeMCU membaca data IMU dari MPU6050, mengonversinya menjadi nilai sudut/gerakan yang dapat ditampilkan atau dikirim ke web, sehingga pengguna dapat melihat perubahan pusat gravitasi secara real-time.",
+        "icon": "cpu",
+        "category": "controller",
+        "specs": {
+          "processor": "ESP8266",
+          "i2cPins": "D1 (SCL), D2 (SDA)",
+          "wifi": "802.11 b/g/n",
+          "sampleRate": "Up to 1000 Hz"
+        }
+      },
+      {
+        "id": 3,
+        "name": "Frame Mekanik",
+        "description": "Frame mekanik menjadi wadah tempat sensor ditempatkan sehingga gerakan seperti miring, naik, atau turun dapat terbaca akurat oleh MPU6050.",
+        "icon": "box",
+        "category": "mechanical",
+        "specs": {
+          "material": "Acrylic/Wood/Metal",
+          "mounting": "M3 screws",
+          "dimensions": "Custom",
+          "stability": "Level platform"
+        }
+      },
+      {
+        "id": 4,
+        "name": "LED Indikator",
+        "description": "LED memberikan sinyal ketika alat aktif, membaca data, atau menunjukkan status tertentu seperti error atau posisi ekstrem.",
+        "icon": "lightbulb",
+        "category": "indicator",
+        "specs": {
+          "type": "RGB LED/Multi-color",
+          "voltage": "3.3V",
+          "current": "20mA",
+          "states": "Active/Reading/Error"
+        }
+      },
+      {
+        "id": 5,
+        "name": "Power Cable",
+        "description": "Kabel daya memastikan NodeMCU dan sensor mendapat suplai listrik stabil agar sensor gerakan dapat mengambil data tanpa interferensi.",
+        "icon": "cable",
+        "category": "power",
+        "specs": {
+          "type": "USB Cable/DC Jack",
+          "voltage": "5V DC",
+          "length": "1-2 meters",
+          "connector": "Micro USB/Type-C"
+        }
+      }
+    ]
+  }
+}
